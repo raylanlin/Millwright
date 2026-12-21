@@ -152,6 +152,8 @@ class Picked:
 
 def _select_all(ctx: Context, edges) -> Picked:
     """把这些边全部选中，并如实报告找到多少、选中多少、失败原因。"""
+    # Top/bottom buckets overlap with horizontal/circular buckets.
+    edges = list({id(edge): edge for edge in edges}.values())
     if not edges:
         return Picked(0, 0, ["没有找到符合描述的边"])
     ctx.clear_selection()
